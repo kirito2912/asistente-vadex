@@ -620,6 +620,39 @@ def list_agents():
     })
 
 
+@app.get("/api/test-supabase")
+def test_supabase():
+    """Endpoint de diagnóstico: prueba la conexión a Supabase y devuelve el detalle."""
+    if not (SUPABASE_URL and SUPABASE_KEY):
+        return jsonify({"ok": False, "error": "SUPABASE_URL o SUPABASE_KEY no están definidos."})
+    try:
+        response = requests.post(
+            f"{SUPABASE_URL}/rest/v1/rpc/buscar_datos_financieros",
+            headers={
+                "apikey": SUPABASE_KEY,
+                "Authorization": f"Bearer {SUPABASE_KEY}",
+                "Content-Type": "application/json",
+            },
+            json={"tipo": "gastos", "filtro": "combustible 2025"},
+            timeout=20,
+        )
+        body = response.text[:500]
+        return jsonify({
+            "ok": response.ok,
+            "status_code": response.status_code,
+            "url": SUPABASE_URL,
+            "key_prefix": SUPABASE_KEY[:20] + "...",
+            "response": body,
+        })
+    except requests.RequestException as err:
+        return jsonify({
+            "ok": False,
+            "url": SUPABASE_URL,
+            "key_prefix": SUPABASE_KEY[:20] + "...",
+            "error": f"{type(err).__name__}: {err}",
+        })
+
+
 @app.get("/api/conversations")
 def list_conversations():
     agent_key = request.args.get("agent", "").strip()
