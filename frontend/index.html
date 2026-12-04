@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asistente Empresarial VADEXA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">V</div>
+                <div class="brand-text">
+                    <h1>Asistente Empresarial VADEXA</h1>
+                    <p>VADEXSA Logistic &middot; Transporte de carga y logística</p>
+                </div>
+            </div>
+            <span class="header-badge">Microsoft Foundry</span>
+        </div>
+    </header>
+
+    <!-- ================= CONTENIDO PRINCIPAL ================= -->
+    <main class="app-main">
+
+        <!-- Panel lateral: selección de agente e historial -->
+        <aside class="agent-panel">
+            <h2 class="panel-title">Agentes disponibles</h2>
+            <p class="panel-subtitle">
+                Selecciona el área con la que deseas conversar.
+            </p>
+
+            <div id="agent-list" class="agent-options" role="radiogroup" aria-label="Selección de agente">
+                <p class="agent-empty">Cargando agentes...</p>
+            </div>
+
+            <div class="history-section">
+                <div class="history-heading">
+                    <h2 class="panel-title">Historial</h2>
+                    <button type="button" id="new-conversation" class="btn-new">
+                        + Nueva conversación
+                    </button>
+                </div>
+                <div id="conversation-list" class="conversation-list" aria-label="Conversaciones anteriores">
+                    <p class="agent-empty">Selecciona un agente.</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Zona de chat -->
+        <section class="chat-panel">
+            <div class="chat-toolbar">
+                <div>
+                    <strong id="chat-agent-name">Sin agente seleccionado</strong>
+                    <span id="chat-title" class="chat-title">Selecciona una conversación</span>
+                </div>
+            </div>
+
+            <div id="messages" class="messages" aria-live="polite">
+                <!-- Mensajes generados dinámicamente por script.js -->
+            </div>
+
+            <form id="chat-form" class="chat-input-bar" autocomplete="off">
+                <input type="text"
+                       id="message-input"
+                       name="message"
+                       placeholder="Escribe tu consulta para el agente..."
+                       aria-label="Mensaje"
+                       required>
+                <button type="submit" id="send-button" class="btn-send">
+                    Enviar
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "agente1": {
+    "display_name": "Operaciones – Servicios y Flota",
+    "agent_name": "VADEXA-Operaciones",
+    "description": "Servicios, vehículos y conductores"
+  },
+  "agente2": {
+    "display_name": "Administración y Finanzas",
+    "agent_name": "VADEXA-Finanzas",
+    "description": "Facturación, gastos y cuentas por cobrar"
+  }
+}

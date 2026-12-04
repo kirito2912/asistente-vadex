@@ -1,0 +1,17 @@
+# Entorno virtual de Python
+.venv/
+venv/
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+
+# Variables de entorno con secretos (nunca subir)
+.env
+
+# Bases de datos SQLite locales (se regeneran)
+*.sqlite3
+
+# Artefactos de capturas / herramientas
+.screenshots/
+.trae-html-share-packages/

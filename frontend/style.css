@@ -1,0 +1,626 @@
+/* ==========================================================================
+   Asistente Empresarial VADEXA - Hoja de estilos
+   Colores corporativos: azul oscuro, blanco y gris
+   ========================================================================== */
+
+:root {
+    --vadexa-blue-dark: #0d2a4d;
+    --vadexa-blue: #17457a;
+    --vadexa-blue-light: #2f6fb0;
+    --vadexa-accent: #1f7ae0;
+    --vadexa-gray-50: #f4f6f9;
+    --vadexa-gray-100: #e8ecf2;
+    --vadexa-gray-300: #c8d0dc;
+    --vadexa-gray-500: #6b7787;
+    --vadexa-gray-700: #3b4654;
+    --vadexa-white: #ffffff;
+    --vadexa-shadow: 0 4px 18px rgba(13, 42, 77, 0.10);
+    --vadexa-radius: 12px;
+    --header-height: 76px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--vadexa-gray-50);
+    color: var(--vadexa-gray-700);
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+
+.app-header {
+    background: linear-gradient(135deg, var(--vadexa-blue-dark) 0%, var(--vadexa-blue) 100%);
+    color: var(--vadexa-white);
+    box-shadow: var(--vadexa-shadow);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background-color: var(--vadexa-white);
+    color: var(--vadexa-blue-dark);
+    font-size: 24px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.brand-text h1 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.brand-text p {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.75);
+    margin-top: 2px;
+}
+
+.header-badge {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: rgba(255, 255, 255, 0.9);
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   LAYOUT PRINCIPAL
+   ========================================================================== */
+
+.app-main {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 22px 20px 26px;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 22px;
+    min-height: 0;
+}
+
+/* ==========================================================================
+   PANEL DE AGENTES
+   ========================================================================== */
+
+.agent-panel {
+    background-color: var(--vadexa-white);
+    border-radius: var(--vadexa-radius);
+    box-shadow: var(--vadexa-shadow);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: calc(100vh - var(--header-height) - 70px);
+    min-height: 0;
+    overflow: hidden;
+}
+
+.panel-title {
+    font-size: 1rem;
+    color: var(--vadexa-blue-dark);
+    font-weight: 600;
+}
+
+.panel-subtitle {
+    font-size: 0.82rem;
+    color: var(--vadexa-gray-500);
+    margin-top: -8px;
+}
+
+.agent-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 0 0 auto;
+    max-height: 30%;
+    overflow-y: auto;
+}
+
+.agent-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    text-align: left;
+    padding: 14px;
+    background-color: var(--vadexa-gray-50);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+}
+
+.agent-card:hover {
+    background-color: var(--vadexa-gray-100);
+    transform: translateY(-1px);
+}
+
+.agent-card.is-active {
+    background-color: #eef4fc;
+    border-color: var(--vadexa-accent);
+}
+
+.agent-card-icon {
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
+.agent-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.agent-card-name {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--vadexa-blue-dark);
+}
+
+.agent-card-desc {
+    font-size: 0.76rem;
+    color: var(--vadexa-gray-500);
+    line-height: 1.35;
+}
+
+.agent-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.76rem;
+    color: var(--vadexa-gray-500);
+    border-top: 1px solid var(--vadexa-gray-100);
+    padding-top: 12px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: #22a06b;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 3px rgba(34, 160, 107, 0.18);
+}
+
+/* ==========================================================================
+   PANEL DE CHAT
+   ========================================================================== */
+
+.chat-panel {
+    background-color: var(--vadexa-white);
+    border-radius: var(--vadexa-radius);
+    box-shadow: var(--vadexa-shadow);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: calc(100vh - var(--header-height) - 70px);
+    overflow: hidden;
+}
+
+.chat-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--vadexa-gray-100);
+    background-color: var(--vadexa-white);
+}
+
+.chat-toolbar span {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--vadexa-blue-dark);
+}
+
+.chat-toolbar strong {
+    display: block;
+    color: var(--vadexa-blue-dark);
+    font-size: 0.9rem;
+}
+
+.chat-toolbar .chat-title {
+    display: block;
+    color: var(--vadexa-gray-500);
+    font-size: 0.75rem;
+    font-weight: 400;
+    margin-top: 3px;
+}
+
+.btn-ghost {
+    background: none;
+    border: 1px solid var(--vadexa-gray-300);
+    color: var(--vadexa-gray-500);
+    font-family: inherit;
+    font-size: 0.78rem;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.btn-ghost:hover {
+    border-color: var(--vadexa-blue-light);
+    color: var(--vadexa-blue);
+}
+
+/* ------------------------ Zona de mensajes ------------------------ */
+
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background-color: var(--vadexa-gray-50);
+    scroll-behavior: smooth;
+}
+
+.messages::-webkit-scrollbar {
+    width: 8px;
+}
+
+.messages::-webkit-scrollbar-thumb {
+    background-color: var(--vadexa-gray-300);
+    border-radius: 8px;
+}
+
+.message {
+    max-width: 76%;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    animation: fade-in 0.2s ease;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Mensaje del agente (izquierda) */
+.message.agent {
+    align-self: flex-start;
+    background-color: var(--vadexa-white);
+    color: var(--vadexa-gray-700);
+    border: 1px solid var(--vadexa-gray-100);
+    border-top-left-radius: 4px;
+}
+
+/* Mensaje del usuario (derecha) */
+.message.user {
+    align-self: flex-end;
+    background-color: var(--vadexa-blue);
+    color: var(--vadexa-white);
+    border-top-right-radius: 4px;
+}
+
+/* Mensaje de error */
+.message.error {
+    align-self: center;
+    background-color: #fdecec;
+    color: #a12626;
+    border: 1px solid #f5c2c2;
+    font-size: 0.84rem;
+    text-align: center;
+}
+
+/* Etiqueta de autor dentro del mensaje */
+.message-meta {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    opacity: 0.7;
+}
+
+/* Indicador "Escribiendo..." */
+.typing {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 14px 18px;
+    background-color: var(--vadexa-white);
+    border: 1px solid var(--vadexa-gray-100);
+    border-radius: 14px;
+    border-top-left-radius: 4px;
+}
+
+.typing span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--vadexa-gray-300);
+    animation: typing-bounce 1.2s infinite ease-in-out;
+}
+
+.typing span:nth-child(2) { animation-delay: 0.18s; }
+.typing span:nth-child(3) { animation-delay: 0.36s; }
+
+.typing-text {
+    font-size: 0.78rem;
+    color: var(--vadexa-gray-500);
+    margin-left: 6px;
+}
+
+@keyframes typing-bounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+    30%           { transform: translateY(-5px); opacity: 1; }
+}
+
+/* ------------------------ Barra de entrada ------------------------ */
+
+.chat-input-bar {
+    display: flex;
+    gap: 10px;
+    padding: 14px 20px;
+    border-top: 1px solid var(--vadexa-gray-100);
+    background-color: var(--vadexa-white);
+}
+
+#message-input {
+    flex: 1;
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 12px 16px;
+    border: 1px solid var(--vadexa-gray-300);
+    border-radius: 10px;
+    outline: none;
+    color: var(--vadexa-gray-700);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+#message-input::placeholder {
+    color: var(--vadexa-gray-500);
+}
+
+#message-input:focus {
+    border-color: var(--vadexa-accent);
+    box-shadow: 0 0 0 3px rgba(31, 122, 224, 0.15);
+}
+
+.btn-send {
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--vadexa-white);
+    background-color: var(--vadexa-blue);
+    border: none;
+    border-radius: 10px;
+    padding: 12px 26px;
+    cursor: pointer;
+    transition: background-color 0.18s ease, transform 0.12s ease;
+}
+
+.btn-send:hover:not(:disabled) {
+    background-color: var(--vadexa-accent);
+}
+
+.btn-send:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.btn-send:disabled {
+    background-color: var(--vadexa-gray-300);
+    cursor: not-allowed;
+}
+
+/* ==========================================================================
+   HISTORIAL DE CONVERSACIONES
+   ========================================================================== */
+
+.agent-empty {
+    font-size: 0.82rem;
+    color: var(--vadexa-gray-500);
+    text-align: center;
+    padding: 14px 0;
+}
+
+.history-section {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--vadexa-gray-100);
+    padding-top: 14px;
+}
+
+.history-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.btn-new {
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--vadexa-white);
+    background-color: var(--vadexa-blue);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 10px;
+    cursor: pointer;
+    transition: background-color 0.18s ease;
+    white-space: nowrap;
+}
+
+.btn-new:hover {
+    background-color: var(--vadexa-accent);
+}
+
+.conversation-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.conversation-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border-radius: 8px;
+    padding: 2px 4px 2px 8px;
+}
+
+.conversation-row:hover,
+.conversation-row.is-active {
+    background-color: #eef4fc;
+}
+
+.conversation-item {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: left;
+    border: 0;
+    background: transparent;
+    color: var(--vadexa-gray-700);
+    font-family: inherit;
+    font-size: 0.82rem;
+    padding: 8px 2px;
+    cursor: pointer;
+}
+
+.conversation-row.is-active .conversation-item {
+    color: var(--vadexa-blue-dark);
+    font-weight: 600;
+}
+
+.conversation-delete {
+    width: 26px;
+    height: 26px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--vadexa-gray-500);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.conversation-delete:hover {
+    background: #fdecec;
+    color: #a12626;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 900px) {
+    .app-main {
+        grid-template-columns: 1fr;
+        padding: 16px 14px 20px;
+        gap: 16px;
+    }
+
+    .chat-panel {
+        height: calc(100vh - var(--header-height) - 240px);
+        min-height: 420px;
+    }
+
+    .agent-panel {
+        order: -1;
+        height: 280px;
+    }
+
+    .agent-options {
+        flex-direction: row;
+        flex-wrap: wrap;
+        max-height: 95px;
+    }
+
+    .agent-card {
+        flex: 1 1 220px;
+        padding: 10px;
+    }
+}
+
+@media (max-width: 560px) {
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .brand-text h1 {
+        font-size: 1.05rem;
+    }
+
+    .header-badge {
+        display: none;
+    }
+
+    .agent-options {
+        flex-direction: column;
+    }
+
+    .message {
+        max-width: 88%;
+    }
+
+    .chat-input-bar {
+        padding: 12px 14px;
+    }
+
+    .btn-send {
+        padding: 12px 18px;
+    }
+}

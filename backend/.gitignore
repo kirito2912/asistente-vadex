@@ -1,0 +1,13 @@
+# Entorno virtual
+.venv/
+venv/
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+
+# Variables de entorno con secretos
+.env
+
+# Base de datos local de demostración (se regenera al arrancar)
+vadexa.sqlite3
