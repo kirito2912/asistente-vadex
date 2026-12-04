@@ -8,4 +8,4 @@
      Render, por ejemplo "https://vadexa-api.onrender.com".
      No incluyas la barra final.
    ========================================================================== */
-window.VADEXA_API_BASE_URL = "http://127.0.0.1:5000";
+window.VADEXA_API_BASE_URL = "https://asistente-vadex.onrender.com";
