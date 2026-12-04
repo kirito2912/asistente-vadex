@@ -471,7 +471,11 @@ def _query_financial_database_supabase(arguments):
         response.raise_for_status()
     except requests.RequestException as err:
         logger.error("Error al consultar Supabase: %s", err)
-        return {"error": "No se pudo consultar la base de datos financiera.", "records": []}
+        return {
+            "error": "No se pudo consultar la base de datos financiera.",
+            "detalle": f"{type(err).__name__}: {err}",
+            "records": [],
+        }
     return response.json()
 
 
