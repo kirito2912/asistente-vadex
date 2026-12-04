@@ -594,6 +594,9 @@ def inicio():
         "origen_datos_financieros": (
             "Supabase" if SUPABASE_URL and SUPABASE_KEY else "SQLite local (demostración)"
         ),
+        "agentes": {
+            key: value["agent_name"] for key, value in AGENTS.items()
+        },
     })
 
 
