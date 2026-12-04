@@ -17,10 +17,10 @@ services:
         value: "3.13.0"
       - key: FLASK_DEBUG
         value: "false"
-      # Origen (Vercel) autorizado a llamar a esta API. Ajusta el dominio cuando
-      # tengas el del frontend; "*" permite cualquiera durante las pruebas.
+      # Origen (Vercel) autorizado a llamar a esta API. Debe coincidir exactamente
+      # con el dominio del frontend, sin barra final.
       - key: ALLOWED_ORIGINS
-        value: "*"
+        value: "https://asistente-vadex-frontend-pbpz.vercel.app"
       - key: FOUNDRY_PROJECT_ENDPOINT
         sync: false
       - key: AGENT_1_NAME
