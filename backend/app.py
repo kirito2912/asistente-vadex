@@ -725,7 +725,8 @@ def chat():
             "error": (
                 "No se pudo consultar el agente. Revisa el endpoint, "
                 "permisos y nombre del agente."
-            )
+            ),
+            "detalle": f"{type(err).__name__}: {err}",
         }), 502
 
     timestamp = _now()
