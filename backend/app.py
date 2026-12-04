@@ -23,7 +23,7 @@ from flask_cors import CORS
 import requests
 
 from azure.ai.projects import AIProjectClient
-from azure.identity import InteractiveBrowserCredential
+from azure.identity import ClientSecretCredential, InteractiveBrowserCredential
 
 # ---------------------------------------------------------------------------
 # 1. Configuración inicial
@@ -147,6 +147,27 @@ FINANCE_TOOL = {
 _project_client = None
 
 
+def _build_credential():
+    """Elige la credencial de Azure según el entorno.
+
+    En un servidor sin navegador (Render) se usa un principal de servicio con
+    AZURE_TENANT_ID, AZURE_CLIENT_ID y AZURE_CLIENT_SECRET. En local, si esas
+    variables no están definidas, se mantiene el inicio de sesión interactivo.
+    """
+    tenant_id = os.getenv("AZURE_TENANT_ID", "").strip()
+    client_id = os.getenv("AZURE_CLIENT_ID", "").strip()
+    client_secret = os.getenv("AZURE_CLIENT_SECRET", "").strip()
+    if tenant_id and client_id and client_secret:
+        logger.info("Autenticación en Foundry: principal de servicio (client secret).")
+        return ClientSecretCredential(
+            tenant_id=tenant_id,
+            client_id=client_id,
+            client_secret=client_secret,
+        )
+    logger.info("Autenticación en Foundry: inicio de sesión interactivo (navegador).")
+    return InteractiveBrowserCredential(tenant_id=tenant_id or None)
+
+
 def get_project_client():
     global _project_client
     if _project_client is None:
@@ -154,9 +175,7 @@ def get_project_client():
             raise RuntimeError("Configura FOUNDRY_PROJECT_ENDPOINT en el archivo .env.")
         _project_client = AIProjectClient(
             endpoint=FOUNDRY_PROJECT_ENDPOINT,
-            credential=InteractiveBrowserCredential(
-                tenant_id=os.getenv("AZURE_TENANT_ID") or None
-            ),
+            credential=_build_credential(),
         )
     return _project_client
 
